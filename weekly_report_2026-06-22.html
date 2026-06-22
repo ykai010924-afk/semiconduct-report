@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>半导体投资智能周报 | 2026-06-22</title>
+    <style>
+      :root {
+        --bg: #f6f8fb;
+        --panel: #ffffff;
+        --text: #172033;
+        --muted: #667085;
+        --line: #d9e0ea;
+        --accent: #2166d5;
+        --good: #0f8f68;
+        --bad: #c43d3d;
+        --warn: #b7791f;
+        --neutral: #596579;
+        --soft-good: #e7f6f0;
+        --soft-bad: #fbeaea;
+        --soft-warn: #fff4db;
+        --soft-blue: #eaf1ff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 15px;
+        line-height: 1.55;
+      }
+
+      .page {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 28px 22px 48px;
+      }
+
+      header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 18px;
+        align-items: end;
+        padding: 22px 0 18px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      h1, h2, h3, p {
+        margin: 0;
+      }
+
+      h1 {
+        max-width: 820px;
+        font-size: 30px;
+        line-height: 1.16;
+        letter-spacing: 0;
+      }
+
+      h2 {
+        margin: 34px 0 14px;
+        font-size: 20px;
+        line-height: 1.3;
+        letter-spacing: 0;
+      }
+
+      h3 {
+        margin-bottom: 8px;
+        font-size: 15px;
+        letter-spacing: 0;
+      }
+
+      .subhead {
+        margin-top: 10px;
+        color: var(--muted);
+      }
+
+      .datebox {
+        min-width: 210px;
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+      }
+
+      .datebox span {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .datebox strong {
+        display: block;
+        margin-top: 2px;
+        font-size: 16px;
+      }
+
+      .download-link {
+        display: inline-flex;
+        justify-content: center;
+        width: 100%;
+        min-height: 38px;
+        margin-top: 12px;
+        padding: 8px 12px;
+        border: 1px solid var(--accent);
+        border-radius: 8px;
+        background: var(--accent);
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.35;
+        text-align: center;
+        text-decoration: none;
+      }
+
+      .download-link:focus,
+      .download-link:hover {
+        background: #174fa9;
+        border-color: #174fa9;
+      }
+
+      .notice {
+        margin-top: 18px;
+        padding: 12px 14px;
+        border: 1px solid #c8d6ee;
+        border-radius: 8px;
+        background: var(--soft-blue);
+        color: #294568;
+      }
+
+      .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .metric {
+        min-height: 118px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+      }
+
+      .metric span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .metric strong {
+        display: block;
+        margin: 8px 0 6px;
+        font-size: 22px;
+        line-height: 1.1;
+      }
+
+      .metric p {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .bullets {
+        display: grid;
+        gap: 10px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .bullets li {
+        padding: 12px 14px;
+        border-left: 3px solid var(--accent);
+        border-radius: 0 8px 8px 0;
+        background: var(--panel);
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 1060px;
+      }
+
+      th, td {
+        padding: 11px 10px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        background: #eef3f9;
+        color: #344054;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      td {
+        font-size: 13px;
+      }
+
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .ticker {
+        font-weight: 800;
+      }
+
+      .thesis {
+        min-width: 220px;
+        color: #344054;
+      }
+
+      .num {
+        text-align: right;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        min-height: 24px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .good {
+        background: var(--soft-good);
+        color: var(--good);
+      }
+
+      .bad {
+        background: var(--soft-bad);
+        color: var(--bad);
+      }
+
+      .warn {
+        background: var(--soft-warn);
+        color: var(--warn);
+      }
+
+      .neutral {
+        background: #edf0f4;
+        color: var(--neutral);
+      }
+
+      .signal-strip {
+        display: grid;
+        grid-template-columns: repeat(9, minmax(80px, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .signal {
+        min-height: 58px;
+        padding: 8px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+      }
+
+      .signal small {
+        display: block;
+        color: var(--muted);
+      }
+
+      .bar {
+        height: 8px;
+        margin-top: 8px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #e5e9f0;
+      }
+
+      .bar span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+      }
+
+      .bar .pos {
+        background: var(--good);
+      }
+
+      .bar .neg {
+        background: var(--bad);
+      }
+
+      .notes-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .note {
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+      }
+
+      .note p {
+        color: var(--muted);
+      }
+
+      .warning-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .warning-list li {
+        padding: 12px 14px;
+        border: 1px solid #efd6a7;
+        border-radius: 8px;
+        background: var(--soft-warn);
+        color: #6f4b12;
+      }
+
+      .risk-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .risk {
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+      }
+
+      .risk p {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      footer {
+        margin-top: 36px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      @media (max-width: 920px) {
+        header {
+          grid-template-columns: 1fr;
+        }
+
+        .summary-grid,
+        .notes-grid,
+        .warning-list,
+        .risk-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .signal-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 560px) {
+        .page {
+          padding: 20px 14px 36px;
+        }
+
+        h1 {
+          font-size: 24px;
+        }
+
+        .signal-strip {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <div>
+          <h1>半导体投资智能周报</h1>
+          <p class="subhead">半导体投资智能周报，聚焦自选股监控、资金流代理、估值风险与投资主线验证。</p>
+        </div>
+        <div class="datebox" aria-label="报告日期">
+          <span>报告日期</span>
+          <strong>2026-06-22</strong>
+          <span>截至 2026-06-22 的一周</span>
+          <a class="download-link" href="weekly_report_2026-06-22.md" download="weekly_report_2026-06-22.md">下载当日报告</a>
+          <a class="download-link" href="fed_watch_2026-06-22.html">美联储观察</a>
+        </div>
+      </header>
+
+      <p class="notice">数据说明：价格与估值字段已接入 Yahoo Finance/yfinance 公开行情快照，最新可用交易日为 2026-06-18。ETF 流影响为基于 SOXX、SMH、QQQ 价格/成交量冲击与近似权重的 read-through 代理，不是 ETF 申赎确认数据。期权流仍待接入对应数据源。所有内容仅为监控信号，不代表交易指令、券商活动或组合管理。</p>
+
+      <section aria-labelledby="exec-summary">
+        <h2 id="exec-summary">执行摘要</h2>
+        <ul class="bullets">
+          <li>本页已用最新可用交易日行情更新股票与基金 watchlist。</li>
+          <li>股票 watchlist 覆盖 AI 计算、HBM、先进封装、设备和存储等半导体主题。</li>
+          <li>基金 watchlist 覆盖 QQQ、SPY、DIA 和 Roundhill Memory ETF，用于观察成长科技、宽基市场、工业周期和存储主题。</li>
+          <li>相对表现以 SOXX、SMH、QQQ、SPY 等基准计算；资金流为价量代理，不等同于已确认机构资金流。</li>
+          <li>估值状态已显示估值大小；ETF 流影响已接入 read-through 代理，期权倾向仍待真实期权数据源。</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="watchlist-level">
+        <h2 id="watchlist-level">自选股整体监控</h2>
+        <div class="summary-grid">
+          <div class="metric">
+            <span>最强个股</span>
+            <strong>MU</strong>
+            <p>+8.70%，相对基准 +4.79%。</p>
+          </div>
+          <div class="metric">
+            <span>最弱个股</span>
+            <strong>NVDA</strong>
+            <p>+2.95%，相对基准 -0.96%。</p>
+          </div>
+          <div class="metric">
+            <span>最强资金流</span>
+            <strong>TSM</strong>
+            <p>代理流入；成交量为基线的 2.12 倍。</p>
+          </div>
+          <div class="metric">
+            <span>最高估值风险</span>
+            <strong>LRCX</strong>
+            <p>极贵 48.6x Fwd P/E；风险分 0.90。</p>
+          </div>
+          <div class="metric">
+            <span>最大价格偏离</span>
+            <strong>MU</strong>
+            <p>相对基准偏离 +4.79%。</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="fund-watchlist">
+        <h2 id="fund-watchlist">重点基金 Watchlist</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>基金代码</th>
+                <th>投资主线</th>
+                <th>开盘价</th>
+                <th>收盘价</th>
+                <th>单日涨跌</th>
+                <th>相对表现</th>
+                <th>资金流</th>
+                <th>ETF 流影响</th>
+                <th>期权倾向</th>
+                <th>估值状态</th>
+                <th>监控状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="ticker">QQQ</td>
+                <td class="thesis">Nasdaq-100 / 成长科技基准，跟踪大型科技与 AI 平台风险偏好。</td>
+                <td class="num">$737.20</td>
+                <td class="num">$740.62</td>
+                <td class="num">+2.51%</td>
+                <td><span class="badge good">跑赢</span></td>
+                <td><span class="badge good">代理流入</span></td>
+                <td><span class="badge good">自身 ETF：正向</span></td>
+                <td><span class="badge neutral">待接入期权</span></td>
+                <td><span class="badge warn">偏贵 34.0x P/E</span></td>
+                <td><span class="badge warn">估值风险</span></td>
+              </tr>
+              <tr>
+                <td class="ticker">SPY</td>
+                <td class="thesis">S&P 500 美国大盘宽基基准，跟踪半导体相对表现背后的市场 beta 环境。</td>
+                <td class="num">$747.76</td>
+                <td class="num">$746.74</td>
+                <td class="num">+0.78%</td>
+                <td><span class="badge neutral">基本同步</span></td>
+                <td><span class="badge good">代理流入</span></td>
+                <td><span class="badge good">自身 ETF：正向</span></td>
+                <td><span class="badge neutral">待接入期权</span></td>
+                <td><span class="badge neutral">公允 26.7x P/E</span></td>
+                <td><span class="badge neutral">观察中</span></td>
+              </tr>
+              <tr>
+                <td class="ticker">DIA</td>
+                <td class="thesis">Dow Jones 工业指数代理，跟踪大盘蓝筹、周期和工业股背景。</td>
+                <td class="num">$518.43</td>
+                <td class="num">$515.52</td>
+                <td class="num">-0.15%</td>
+                <td><span class="badge bad">跑输</span></td>
+                <td><span class="badge bad">代理流出</span></td>
+                <td><span class="badge neutral">自身 ETF：中性</span></td>
+                <td><span class="badge neutral">待接入期权</span></td>
+                <td><span class="badge good">合理 24.5x P/E</span></td>
+                <td><span class="badge warn">背离观察</span></td>
+              </tr>
+              <tr>
+                <td class="ticker">DRAM</td>
+                <td class="thesis">Roundhill Memory ETF，跟踪集中存储与 HBM 主题敞口。</td>
+                <td class="num">$75.25</td>
+                <td class="num">$76.71</td>
+                <td class="num">+9.66%</td>
+                <td><span class="badge good">跑赢</span></td>
+                <td><span class="badge good">代理流入</span></td>
+                <td><span class="badge good">自身 ETF：正向</span></td>
+                <td><span class="badge neutral">待接入期权</span></td>
+                <td><span class="badge bad">极贵 36.6x P/E</span></td>
+                <td><span class="badge warn">估值风险</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="equity-monitor">
+        <h2 id="equity-monitor">自选股监控表</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>股票代码</th>
+                <th>投资主线</th>
+                <th>开盘价</th>
+                <th>收盘价</th>
+                <th>单日涨跌</th>
+                <th>相对表现</th>
+                <th>资金流</th>
+                <th>ETF 流影响</th>
+                <th>期权倾向</th>
+                <th>估值状态</th>
+                <th>监控状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="ticker">NVDA</td>
+                <td class="thesis">AI 加速器领导地位与平台生态优势。</td>
+                <td class="num">$207.33</td>
+                <td class="num">$210.69</td>
+                <td class="num">+2.95%</td>
+                <td><span class="badge bad">跑输</span></td>
+                <td><span class="badge good">代理流入</span></td>
+                <td><span class="badge good">ETF 敞口：正向</span></td>
+                <td><span class="badge neutral">待接入期权</span></td>
+                <td><span class="badge good">合理 16.6x Fwd P/E</span></td>
+                <td><span class="badge neutral">观察中</span></td>
+              </tr>
+              <tr>
+                <td class="ticker">MU</td>
+                <td class="thesis">HBM 与存储周期修复弹性。</td>
+                <td class="num">$1,108.07</td>
+                <td class="num">$1,133.99</td>
+                <td class="num">+8.70%</td>
+                <td><span class="badge good">跑赢</span></td>
+                <td><span class="badge good">代理流入</span></td>
+                <td><span class="badge good">ETF 敞口：正向</span></td>
+                <td><span class="badge neutral">待接入期权</span></td>
+                <td><span class="badge good">合理 9.6x Fwd P/E</span></td>
+                <td><span class="badge good">价格确认</span></td>
+              </tr>
+              <tr>
+                <td class="ticker">TSM</td>
+                <td class="thesis">先进制程代工与先进封装弹性。</td>
+                <td class="num">$438.88</td>
+                <td class="num">$462.12</td>
+                <td class="num">+6.94%</td>
+                <td><span class="badge good">跑赢</span></td>
+                <td><span class="badge good">代理流入</span></td>
+                <td><span class="badge good">ETF 敞口：正向</span></td>
+                <td><span class="badge neutral">待接入期权</span></td>
+                <td><span class="badge good">合理 23.5x Fwd P/E</span></td>
+                <td><span class="badge good">价格确认</span></td>
+              </tr>
+              <tr>
+                <td class="ticker">AVGO</td>
+                <td class="thesis">AI 网络与定制芯片敞口。</td>
+                <td class="num">$409.58</td>
+                <td class="num">$411.35</td>
+                <td class="num">+4.70%</td>
+                <td><span class="badge good">跑赢</span></td>
+                <td><span class="badge good">代理流入</span></td>
+                <td><span class="badge good">ETF 敞口：正向</span></td>
+                <td><span class="badge neutral">待接入期权</span></td>
+                <td><span class="badge neutral">公允 21.2x Fwd P/E</span></td>
+                <td><span class="badge good">价格确认</span></td>
+              </tr>
+              <tr>
+                <td class="ticker">ASML</td>
+                <td class="thesis">先进制程产能扩张带来的光刻强度。</td>
+                <td class="num">$1,924.18</td>
+                <td class="num">$1,929.68</td>
+                <td class="num">+3.31%</td>
+                <td><span class="badge bad">跑输</span></td>
+                <td><span class="badge good">代理流入</span></td>
+                <td><span class="badge good">ETF 敞口：正向</span></td>
+                <td><span class="badge neutral">待接入期权</span></td>
+                <td><span class="badge bad">极贵 40.2x Fwd P/E</span></td>
+                <td><span class="badge neutral">观察中</span></td>
+              </tr>
+              <tr>
+                <td class="ticker">AMAT</td>
+                <td class="thesis">广泛晶圆制造设备敞口。</td>
+                <td class="num">$622.52</td>
+                <td class="num">$617.11</td>
+                <td class="num">+4.08%</td>
+                <td><span class="badge neutral">基本同步</span></td>
+                <td><span class="badge neutral">中性</span></td>
+                <td><span class="badge good">ETF 敞口：正向</span></td>
+                <td><span class="badge neutral">待接入期权</span></td>
+                <td><span class="badge warn">偏贵 37.9x Fwd P/E</span></td>
+                <td><span class="badge neutral">观察中</span></td>
+              </tr>
+              <tr>
+                <td class="ticker">LRCX</td>
+                <td class="thesis">刻蚀与沉积环节对存储和代工投资的敞口。</td>
+                <td class="num">$397.22</td>
+                <td class="num">$389.04</td>
+                <td class="num">+3.97%</td>
+                <td><span class="badge neutral">基本同步</span></td>
+                <td><span class="badge neutral">中性</span></td>
+                <td><span class="badge good">ETF 敞口：正向</span></td>
+                <td><span class="badge neutral">待接入期权</span></td>
+                <td><span class="badge bad">极贵 48.6x Fwd P/E</span></td>
+                <td><span class="badge neutral">观察中</span></td>
+              </tr>
+              <tr>
+                <td class="ticker">AMD</td>
+                <td class="thesis">AI 加速器挑战者与数据中心 CPU 敞口。</td>
+                <td class="num">$531.58</td>
+                <td class="num">$537.37</td>
+                <td class="num">+4.86%</td>
+                <td><span class="badge good">跑赢</span></td>
+                <td><span class="badge good">代理流入</span></td>
+                <td><span class="badge good">ETF 敞口：正向</span></td>
+                <td><span class="badge neutral">待接入期权</span></td>
+                <td><span class="badge warn">偏贵 41.0x Fwd P/E</span></td>
+                <td><span class="badge warn">估值风险</span></td>
+              </tr>
+              <tr>
+                <td class="ticker">AMKR</td>
+                <td class="thesis">外包封装对先进半导体需求的敞口。</td>
+                <td class="num">$91.79</td>
+                <td class="num">$90.46</td>
+                <td class="num">+4.66%</td>
+                <td><span class="badge good">跑赢</span></td>
+                <td><span class="badge good">偏流入</span></td>
+                <td><span class="badge neutral">ETF 敞口：中性</span></td>
+                <td><span class="badge neutral">待接入期权</span></td>
+                <td><span class="badge good">合理 36.9x Fwd P/E</span></td>
+                <td><span class="badge good">价格确认</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="signal-strip" aria-label="单日涨跌可视化摘要">
+          <div class="signal"><strong>NVDA</strong><small>+2.95% / 跑输</small><div class="bar"><span class="pos" style="width: 34%"></span></div></div>
+          <div class="signal"><strong>MU</strong><small>+8.70% / 跑赢</small><div class="bar"><span class="pos" style="width: 100%"></span></div></div>
+          <div class="signal"><strong>TSM</strong><small>+6.94% / 跑赢</small><div class="bar"><span class="pos" style="width: 80%"></span></div></div>
+          <div class="signal"><strong>AVGO</strong><small>+4.70% / 跑赢</small><div class="bar"><span class="pos" style="width: 54%"></span></div></div>
+          <div class="signal"><strong>ASML</strong><small>+3.31% / 跑输</small><div class="bar"><span class="pos" style="width: 38%"></span></div></div>
+          <div class="signal"><strong>AMAT</strong><small>+4.08% / 基本同步</small><div class="bar"><span class="pos" style="width: 47%"></span></div></div>
+          <div class="signal"><strong>LRCX</strong><small>+3.97% / 基本同步</small><div class="bar"><span class="pos" style="width: 46%"></span></div></div>
+          <div class="signal"><strong>AMD</strong><small>+4.86% / 跑赢</small><div class="bar"><span class="pos" style="width: 56%"></span></div></div>
+          <div class="signal"><strong>AMKR</strong><small>+4.66% / 跑赢</small><div class="bar"><span class="pos" style="width: 54%"></span></div></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="priority-notes">
+        <h2 id="priority-notes">高优先级公司备注</h2>
+        <div class="notes-grid">
+          <div class="note"><h3>NVDA</h3><p>投资主线：AI 加速器领导地位与平台生态优势。 最新可用交易日 +2.95%，相对表现为跑输，资金流代理为代理流入，ETF 流影响为 ETF 敞口：正向，估值为 合理 16.6x Fwd P/E。</p></div>
+          <div class="note"><h3>MU</h3><p>投资主线：HBM 与存储周期修复弹性。 最新可用交易日 +8.70%，相对表现为跑赢，资金流代理为代理流入，ETF 流影响为 ETF 敞口：正向，估值为 合理 9.6x Fwd P/E。</p></div>
+          <div class="note"><h3>TSM</h3><p>投资主线：先进制程代工与先进封装弹性。 最新可用交易日 +6.94%，相对表现为跑赢，资金流代理为代理流入，ETF 流影响为 ETF 敞口：正向，估值为 合理 23.5x Fwd P/E。</p></div>
+          <div class="note"><h3>AVGO</h3><p>投资主线：AI 网络与定制芯片敞口。 最新可用交易日 +4.70%，相对表现为跑赢，资金流代理为代理流入，ETF 流影响为 ETF 敞口：正向，估值为 公允 21.2x Fwd P/E。</p></div>
+          <div class="note"><h3>ASML</h3><p>投资主线：先进制程产能扩张带来的光刻强度。 最新可用交易日 +3.31%，相对表现为跑输，资金流代理为代理流入，ETF 流影响为 ETF 敞口：正向，估值为 极贵 40.2x Fwd P/E。</p></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="warnings">
+        <h2 id="warnings">监控警示</h2>
+        <ul class="warning-list">
+          <li>MU：价格相对表现跑赢且资金流代理偏正，主线获得价格确认。</li>
+<li>TSM：价格相对表现跑赢且资金流代理偏正，主线获得价格确认。</li>
+<li>AVGO：价格相对表现跑赢且资金流代理偏正，主线获得价格确认。</li>
+<li>ASML：估值状态为极贵 40.2x Fwd P/E，需要进入估值风险观察。</li>
+<li>AMAT：估值状态为偏贵 37.9x Fwd P/E，需要进入估值风险观察。</li>
+<li>LRCX：估值状态为极贵 48.6x Fwd P/E，需要进入估值风险观察。</li>
+<li>AMD：估值状态为偏贵 41.0x Fwd P/E，需要进入估值风险观察。</li>
+<li>AMKR：价格相对表现跑赢且资金流代理偏正，主线获得价格确认。</li>
+<li>期权警示仍待接入期权数据后生成。</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="themes">
+        <h2 id="themes">主题传导观察</h2>
+        <ul class="bullets">
+          <li>AI 计算：跟踪 NVDA、AMD、AVGO、QQQ 等标的，已接入价格表现并开始监控主线确认。</li>
+          <li>存储与 HBM：跟踪 MU、DRAM、AMKR 等标的，已接入价格与成交量代理。</li>
+          <li>代工与封装：跟踪 TSM、AMKR 等标的，等待后续接入 Module 5 主线状态以完成主线验证。</li>
+          <li>设备：跟踪 ASML、AMAT、LRCX 等标的，已开始用相对表现和资金流代理观察周期强弱。</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="risk">
+        <h2 id="risk">风险登记表</h2>
+        <div class="risk-grid">
+          <div class="risk"><h3>估值拥挤</h3><p>已接入估值大小，使用 Forward P/E、Trailing P/E、P/S、EV/EBITDA、PEG 与同组环境计算。</p></div>
+          <div class="risk"><h3>主线与价格错配</h3><p>价格相对表现已可计算；Module 5 主线状态接入后可进一步判断错配。</p></div>
+          <div class="risk"><h3>负向资金流代理</h3><p>已用真实价格和成交量计算代理信号；该指标不等同于已确认机构资金流。</p></div>
+          <div class="risk"><h3>投机性期权代理</h3><p>仍待接入期权成交量、看涨/看跌比和隐含波动率变化。</p></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="methodology">
+        <h2 id="methodology">方法说明</h2>
+        <ul class="bullets">
+          <li>价格信号将自选股表现与 SOXX、SMH、QQQ、SPY 进行比较。</li>
+          <li>成交量基线使用最近约 1 个月历史成交量，计算成交量倍数与 z-score 异常。</li>
+          <li>资金流信号是确定性的代理指标，基于价量关系、相对强弱、异常成交量和收盘位置值计算。</li>
+          <li>ETF 流影响使用 SOXX、SMH、QQQ 的价格/成交量冲击和近似权重计算 read-through 代理；不是 ETF 申赎确认数据。</li>
+          <li>期权流信号仍需看涨成交量、看跌成交量、看涨/看跌比、异常成交量和隐含波动率变化。</li>
+          <li>估值状态使用可得的 Forward P/E、Trailing P/E、P/S、EV/EBITDA、PEG 和同组 Forward P/E 中位环境计算。</li>
+        </ul>
+      </section>
+
+      <footer>
+        <strong>边界声明。</strong> 本报告是投资智能监控产物。不生成买卖建议，不下单，不连接券商数据源，也不管理投资组合。
+      </footer>
+    </main>
+  </body>
+</html>
